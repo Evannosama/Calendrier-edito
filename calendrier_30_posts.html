@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendrier 30 Posts — TikTok & Instagram</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f5f3;
+    --bg3: #efefed;
+    --text: #1a1a18;
+    --text2: #6b6b68;
+    --text3: #9b9b97;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.18);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --teal-bg: #E1F5EE;
+    --teal-text: #085041;
+    --teal-border: #9FE1CB;
+    --teal-accent: #1D9E75;
+    --purple-bg: #EEEDFE;
+    --purple-text: #3C3489;
+    --blue-bg: #E6F1FB;
+    --blue-text: #0C447C;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --bg2: #242422;
+      --bg3: #2e2e2c;
+      --text: #f0f0ee;
+      --text2: #a0a09c;
+      --text3: #6b6b68;
+      --border: rgba(255,255,255,0.1);
+      --border2: rgba(255,255,255,0.18);
+      --teal-bg: #085041;
+      --teal-text: #9FE1CB;
+      --teal-border: #1D9E75;
+      --purple-bg: #3C3489;
+      --purple-text: #CECBF6;
+      --blue-bg: #0C447C;
+      --blue-text: #B5D4F4;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg3);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    line-height: 1.6;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; }
+
+  header {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  header h1 { font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  header p { font-size: 13px; color: var(--text2); }
+
+  .progress-wrap { margin-top: 1rem; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 6px; }
+  .progress-bar { height: 4px; background: var(--bg3); border-radius: 2px; }
+  .progress-fill { height: 100%; background: var(--teal-accent); border-radius: 2px; transition: width 0.3s; width: 3.3%; }
+
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .fb {
+    font-size: 12px; padding: 6px 14px; border-radius: 20px;
+    border: 0.5px solid var(--border2); background: var(--bg);
+    color: var(--text2); cursor: pointer; transition: all 0.15s;
+    font-family: inherit;
+  }
+  .fb:hover { background: var(--bg2); color: var(--text); }
+  .fb.on { background: var(--bg2); color: var(--text); border-color: var(--border2); font-weight: 500; }
+
+  .nav-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;
+  }
+  .nav-info { font-size: 13px; color: var(--text2); }
+  .nav-btns { display: flex; gap: 8px; }
+  .nav-btn {
+    padding: 7px 16px; font-size: 13px; border-radius: var(--radius);
+    border: 0.5px solid var(--border2); background: var(--bg);
+    color: var(--text); cursor: pointer; font-family: inherit;
+    transition: background 0.15s;
+  }
+  .nav-btn:hover { background: var(--bg2); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-header {
+    display: flex; align-items: flex-start; gap: 12px;
+    margin-bottom: 1.25rem; padding-bottom: 1.25rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .day-badge {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .badge-cta { background: var(--teal-bg); color: var(--teal-text); }
+  .badge-val { background: var(--purple-bg); color: var(--purple-text); }
+  .badge-soc { background: var(--blue-bg); color: var(--blue-text); }
+
+  .card-title { flex: 1; }
+  .card-title h2 { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.4; margin-bottom: 6px; }
+
+  .type-tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 20px;
+    font-weight: 500; display: inline-block;
+  }
+  .tag-cta { background: var(--teal-bg); color: var(--teal-text); }
+  .tag-val { background: var(--purple-bg); color: var(--purple-text); }
+  .tag-soc { background: var(--blue-bg); color: var(--blue-text); }
+
+  .copy-btn {
+    font-size: 12px; padding: 7px 12px; border-radius: var(--radius);
+    border: 0.5px solid var(--border2); background: var(--bg);
+    color: var(--text2); cursor: pointer; flex-shrink: 0;
+    font-family: inherit; white-space: nowrap; transition: all 0.15s;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .copy-btn:hover { background: var(--bg2); color: var(--text); }
+  .copy-btn svg { width: 13px; height: 13px; }
+
+  .section { margin-bottom: 1.25rem; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-title {
+    font-size: 11px; font-weight: 600; color: var(--text2);
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .section-title svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .hook-box {
+    background: var(--bg2);
+    border-left: 3px solid var(--teal-accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 12px 16px;
+    font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.6;
+  }
+
+  .slides-list { display: flex; flex-direction: column; gap: 6px; }
+  .slide {
+    background: var(--bg2); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 10px 14px;
+  }
+  .slide-num { font-size: 11px; color: var(--text2); font-weight: 600; margin-bottom: 5px; }
+  .slide-text { font-size: 13px; color: var(--text); line-height: 1.6; white-space: pre-wrap; }
+
+  .legend-box {
+    background: var(--bg2); border-radius: var(--radius);
+    padding: 12px 14px; font-size: 13px; color: var(--text); line-height: 1.7;
+    white-space: pre-wrap;
+  }
+
+  .cta-box {
+    background: var(--teal-bg); border-radius: var(--radius);
+    padding: 12px 14px; font-size: 13px; color: var(--teal-text);
+    line-height: 1.6; border: 0.5px solid var(--teal-border);
+  }
+
+  .legend-strip {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 12px 16px;
+    margin-bottom: 1.25rem;
+  }
+  .leg { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text2); }
+  .leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  @media (max-width: 600px) {
+    body { padding: 1rem 0.75rem; }
+    .card { padding: 1rem; }
+    .card-header { flex-wrap: wrap; }
+    .copy-btn { width: 100%; justify-content: center; margin-top: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Calendrier 30 jours — TikTok & Instagram</h1>
+    <p>Carrousels faceless · Contenu complet : hook, slides, légende, CTA</p>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progression</span>
+        <span id="prog-label">0 / 30 publiés</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>
+  </header>
+
+  <div class="legend-strip">
+    <div class="leg"><div class="leg-dot" style="background:#1D9E75"></div> Post avec CTA ebook</div>
+    <div class="leg"><div class="leg-dot" style="background:#7F77DD"></div> Post valeur pure</div>
+    <div class="leg"><div class="leg-dot" style="background:#378ADD"></div> Post engagement</div>
+  </div>
+
+  <div class="filters">
+    <button class="fb on" onclick="filterBy('all',this)">Tous (30)</button>
+    <button class="fb" onclick="filterBy('cta',this)">Avec CTA (15)</button>
+    <button class="fb" onclick="filterBy('val',this)">Valeur (12)</button>
+    <button class="fb" onclick="filterBy('soc',this)">Engagement (3)</button>
+  </div>
+
+  <div class="nav-bar">
+    <span class="nav-info" id="nav-info">Post 1 / 30</span>
+    <div class="nav-btns">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">← Précédent</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Suivant →</button>
+    </div>
+  </div>
+
+  <div id="post-container"></div>
+
+</div>
+
+<script>
+const posts = [
+{d:1,type:'val',topic:"Qu'est-ce que le marketing digital ?",
+hook:"Tu dépenses des centaines d'euros en pubs… sans même savoir ce qu'est un KPI.",
+slides:[
+{n:"Slide 1 — Hook",t:"Tu dépenses des centaines d'euros en pubs… sans même savoir ce qu'est un KPI.\n\nC'est le problème de 90% des débutants."},
+{n:"Slide 2 — Définition",t:"Le marketing digital = toutes les actions pour promouvoir ton business sur internet.\n\nSEO · Réseaux sociaux · Publicité · Email\n\nC'est mesurable. C'est ajustable. C'est puissant."},
+{n:"Slide 3 — Pourquoi c'est vital",t:"En 2025, si tu n'existes pas en ligne, tu n'existes pas.\n\n63% des parcours d'achat commencent sur internet.\nMême pour un plombier local."},
+{n:"Slide 4 — Les 4 piliers",t:"Les 4 piliers du marketing digital :\n\n1. Attirer → SEO, réseaux sociaux\n2. Convertir → landing page, email\n3. Fidéliser → CRM, newsletter\n4. Analyser → GA4, KPIs"},
+{n:"Slide 5 — Mythe vs réalité",t:"Mythe : \"Le marketing digital c'est compliqué et cher.\"\n\nRéalité : Avec les bons outils (beaucoup sont gratuits), tu peux démarrer avec 0€ et un téléphone."},
+{n:"Slide 6 — Question engagement",t:"Et toi, par où tu as commencé ?\nRéseaux sociaux · SEO · Pub · Email ?\n\nRéponds en commentaire, je lis tout."}
+],
+legende:"Tu veux comprendre le marketing digital mais tu ne sais pas par où commencer ?\n\nCe carrousel t'explique les bases en moins de 2 minutes.\n\nSauvegarde-le, tu en auras besoin.",
+cta:false},
+
+{d:2,type:'cta',topic:"Les 4 canaux d'acquisition",
+hook:"Les 4 canaux qui font vivre une marque en ligne — la plupart n'en utilisent qu'un seul.",
+slides:[
+{n:"Slide 1 — Hook",t:"Les 4 canaux qui font vivre une marque en ligne.\n\nLa plupart des gens n'en utilisent qu'un seul.\nEt se demandent pourquoi ça ne décolle pas."},
+{n:"Slide 2 — SEO",t:"Canal 1 : Le SEO (référencement naturel)\n\nObjectif : apparaître sur Google sans payer.\nForce : trafic gratuit et durable sur le long terme.\nErreur fréquente : attendre des résultats en 2 semaines."},
+{n:"Slide 3 — SEA",t:"Canal 2 : La publicité payante (SEA / Social Ads)\n\nObjectif : visibilité immédiate contre paiement.\nForce : résultats rapides, ciblage précis.\nErreur fréquente : lancer des pubs sans stratégie."},
+{n:"Slide 4 — Réseaux sociaux",t:"Canal 3 : Les réseaux sociaux (organique)\n\nObjectif : créer une communauté et de la confiance.\nForce : coût zéro, impact relationnel fort.\nErreur fréquente : poster sans cohérence ni régularité."},
+{n:"Slide 5 — Email",t:"Canal 4 : L'email marketing\n\nObjectif : maintenir une relation directe avec ta liste.\nForce : le canal avec le meilleur ROI (42€ retournés pour 1€ investi en moyenne).\nErreur fréquente : ne jamais collecter d'emails."},
+{n:"Slide 6 — Conclusion",t:"La combinaison gagnante :\nSEO + Email = machine à vendre sur le long terme.\nSocial + Pub = croissance rapide à court terme.\n\nLes 4 ensemble = stratégie solide."},
+{n:"Slide 7 — CTA",t:"Tu veux maîtriser ces 4 canaux dès le départ ?\n\nTout est détaillé dans le guide \"Les Fondamentaux du Marketing Digital\".\nLien dans la bio."}
+],
+legende:"La plupart des gens choisissent 1 canal et espèrent que ça suffise.\n\nVoilà pourquoi ça ne suffit pas — et ce qu'il faut faire à la place.\n\nGuide complet disponible via le lien en bio.",
+cta:true,ctaLine:"Lien en bio (Beacons) · Texte sur dernière slide : \"Guide complet → lien en bio\""},
+
+{d:3,type:'val',topic:"Stratégie vs tactique",
+hook:"Pourquoi ton concurrent gagne de l'argent sans poster plus que toi.",
+slides:[
+{n:"Slide 1 — Hook",t:"Pourquoi ton concurrent gagne de l'argent sans poster plus que toi.\n\nLa réponse tient en 1 mot : stratégie."},
+{n:"Slide 2 — Définition",t:"La tactique = ce que tu fais (poster, lancer une pub, envoyer un email).\nLa stratégie = pourquoi tu le fais et vers quel objectif.\n\nSans stratégie, la tactique est du hasard."},
+{n:"Slide 3 — L'erreur du \"poster plus\"",t:"\"Je vais poster 2 fois par jour et ça va décoller.\"\n\nFaux. Tu peux poster 3 fois par jour et ne rien vendre.\nSi le message ne touche pas la bonne personne, au bon moment, avec la bonne offre → résultat zéro."},
+{n:"Slide 4 — La méthode systématique",t:"Une stratégie digitale efficace répond à 4 questions :\n\n1. Qui est ma cible exacte ?\n2. Quel problème je résous ?\n3. Quel canal me rapproche d'elle ?\n4. Comment je mesure le succès ?"},
+{n:"Slide 5 — Exemple concret",t:"Exemple : une coach en nutrition.\nTactique seule → poste des recettes, 0 clients.\nAvec stratégie → cible les femmes 30-45 ans stressées, publie du contenu sur la fatigue, capture des emails, propose un appel gratuit.\n\nMême effort. Résultats radicalement différents."},
+{n:"Slide 6 — Action",t:"Avant de créer ton prochain contenu, réponds à ces 3 questions :\n\nQui je veux toucher ?\nQuel problème je résous ?\nQuelle action je veux qu'il fasse ?\n\nSauvegarde ce carrousel pour y revenir."}
+],
+legende:"La différence entre celui qui galère et celui qui scale n'est pas la fréquence de publication.\n\nC'est la clarté de sa stratégie.\n\nVoilà comment penser avant d'agir.",
+cta:false},
+
+{d:4,type:'cta',topic:"Glossaire des KPIs essentiels",
+hook:"ROI, CPC, CTR, CPA… tu connais ces mots ou tu fais semblant ?",
+slides:[
+{n:"Slide 1 — Hook",t:"ROI, CPC, CTR, CPA…\n\nTu connais ces mots ou tu fais semblant ?\n\nVoilà les définitions que personne ne t'a données clairement."},
+{n:"Slide 2 — CTR",t:"CTR = Taux de clic (Click-Through Rate)\n\nFormule : (Clics ÷ Impressions) × 100\n\nExemple : 50 clics sur 2 000 vues = CTR de 2,5%\nUn bon CTR en pub : 1 à 3%"},
+{n:"Slide 3 — CPC",t:"CPC = Coût par clic (Cost Per Click)\n\nFormule : Budget dépensé ÷ Nombre de clics\n\nExemple : 100€ dépensés pour 200 clics = 0,50€ par clic\nObjectif : le réduire au maximum."},
+{n:"Slide 4 — CPA",t:"CPA = Coût par acquisition (Cost Per Acquisition)\n\nFormule : Budget total ÷ Nombre de ventes obtenues\n\nExemple : 300€ de pub pour 10 ventes = 30€ par client\nC'est le KPI le plus important pour rentabiliser."},
+{n:"Slide 5 — ROI",t:"ROI = Retour sur investissement (Return On Investment)\n\nFormule : ((Revenus − Coûts) ÷ Coûts) × 100\n\nExemple : 500€ investis → 1500€ de revenus = ROI de 200%\nUn ROI positif = campagne rentable."},
+{n:"Slide 6 — ROAS",t:"ROAS = Retour sur dépenses publicitaires (Return On Ad Spend)\n\nFormule : Revenus générés ÷ Budget pub\n\nExemple : 200€ de pub → 800€ de ventes = ROAS de 4\nObjectif minimal en e-commerce : ROAS ≥ 3"},
+{n:"Slide 7 — CTA",t:"Ces formules sont dans ton guide de référence.\n\n\"Les Fondamentaux du Marketing Digital\" — le guide complet pour maîtriser les bases.\n\nLien dans la description."}
+],
+legende:"Si tu ne comprends pas ces chiffres, tu pilotes à l'aveugle.\n\nSauvegarde ce carrousel — c'est ton antisèche KPIs.\n\nGuide complet → lien dans la description.",
+cta:true,ctaLine:"Lien Beacons dans la description (Instagram) · Sur TikTok : \"lien en bio\""},
+
+{d:5,type:'val',topic:"La règle 70/20/10 du budget marketing",
+hook:"Ce que personne ne t'apprend à l'école sur la gestion de budget marketing.",
+slides:[
+{n:"Slide 1 — Hook",t:"Ce que personne ne t'apprend à l'école sur la gestion de budget marketing.\n\nLa règle 70/20/10.\nSimple. Efficace. Utilisée par les pros."},
+{n:"Slide 2 — Principe",t:"La règle 70/20/10 :\n\n70% → sur ce qui fonctionne déjà\n20% → sur des initiatives prometteuses mais non prouvées\n10% → sur des expérimentations audacieuses\n\nL'idée : ne jamais tout miser sur une seule stratégie."},
+{n:"Slide 3 — Les 70%",t:"Les 70% → les canaux qui t'ont déjà rapporté des résultats.\n\nSi Instagram t'a ramené 80% de tes clients : mets-y 70% de ton effort et de ton budget.\nOn double ce qui marche avant d'explorer."},
+{n:"Slide 4 — Les 20%",t:"Les 20% → les canaux à potentiel mais non prouvés chez toi.\n\nExemple : tu fais déjà du contenu organique mais pas encore d'email marketing.\nCes 20% servent à tester sérieusement, pas juste \"essayer\"."},
+{n:"Slide 5 — Les 10%",t:"Les 10% → l'expérimentation pure.\n\nNouvelle plateforme, format vidéo inédit, collab inattendue.\nCes 10% peuvent devenir tes prochains 70%. Ou rien.\nC'est le ticket d'entrée pour l'innovation."},
+{n:"Slide 6 — Erreur commune",t:"L'erreur la plus fréquente :\n\nInvertir les proportions → mettre 70% sur des idées non prouvées et 10% sur ce qui fonctionne.\n\nRésultat : budget gaspillé, frustration, abandon."},
+{n:"Slide 7 — Action",t:"Cette semaine :\nListe tes 3 canaux actuels.\nAttribue-leur un pourcentage selon cette règle.\nTu verras immédiatement où ton budget est mal réparti."}
+],
+legende:"La plupart des gens dépensent leur budget marketing au feeling.\n\nVoilà la méthode structurée que les pros utilisent vraiment.",
+cta:false},
+
+{d:6,type:'cta',topic:"Les compétences qui se paient cher en freelance",
+hook:"Tu veux te lancer en freelance ? Voilà les 3 compétences que les clients paient cher en 2025.",
+slides:[
+{n:"Slide 1 — Hook",t:"Tu veux te lancer en freelance ?\n\nVoilà les 3 compétences que les clients paient cher en 2025.\n(Et comment les acquérir sans école ni budget)"},
+{n:"Slide 2 — Compétence 1",t:"Compétence 1 : La gestion de campagnes publicitaires (Meta Ads / Google Ads)\n\nTarif marché freelance : 500 à 2000€/mois par client.\nPourquoi : les entreprises veulent des résultats mesurables.\nComment débuter : crée une campagne test avec 5€/jour."},
+{n:"Slide 3 — Compétence 2",t:"Compétence 2 : Le SEO et le content marketing\n\nTarif marché freelance : 400 à 1500€/mois par client.\nPourquoi : le trafic organique vaut de l'or sur le long terme.\nComment débuter : optimise une page de site existant."},
+{n:"Slide 4 — Compétence 3",t:"Compétence 3 : L'email marketing et l'automatisation\n\nTarif marché freelance : 300 à 1200€/mois par client.\nPourquoi : ROI moyen de 4200%. Les clients adorent ça.\nComment débuter : crée une séquence de bienvenue sur Mailchimp (gratuit)."},
+{n:"Slide 5 — Comment prouver ces compétences",t:"Tu n'as pas encore de clients ? Pas de problème.\n\nFais-le pour toi d'abord.\nCrée ton propre site, lance tes propres campagnes, monte ta liste email.\nTon propre projet = ton meilleur portfolio."},
+{n:"Slide 6 — CTA",t:"Pour maîtriser ces compétences depuis zéro :\n\n\"Les Fondamentaux du Marketing Digital\"\nLe guide structuré pour comprendre les bases et passer à l'action.\n\nLien en bio."}
+],
+legende:"Le freelancing en marketing digital n'est pas réservé aux experts.\n\nCes 3 compétences s'apprennent. Et elles se vendent très bien.\n\nGuide disponible → lien en bio.",
+cta:true,ctaLine:"CTA fort sur dernière slide + lien Beacons en bio"},
+
+{d:7,type:'soc',topic:"Post engagement — sondage canaux",
+hook:"Toi tu es plutôt SEO ou réseaux sociaux ? Réponds en commentaire.",
+slides:[
+{n:"Slide 1 — Question",t:"Toi tu es plutôt…\n\nSEO ou Réseaux sociaux ?\n\nRéponds en commentaire. Je suis curieux."},
+{n:"Slide 2 — Les 2 options",t:"SEO\n+ Trafic durable et gratuit\n+ Crédibilité sur le long terme\n− Résultats lents à venir\n\nRéseaux sociaux\n+ Visibilité rapide\n+ Lien humain avec la communauté\n− Algorithme imprévisible"},
+{n:"Slide 3 — Teaser",t:"La semaine prochaine je te montre comment combiner les deux.\n\nEn attendant : dis-moi en commentaire par où TU as commencé."}
+],
+legende:"SEO ou réseaux sociaux ?\n\nRéponds en commentaire, je lis chaque réponse.\n\nSemaine 2 : on va plus loin sur les outils et les métriques.",
+cta:false},
+
+{d:8,type:'val',topic:"Le SEO expliqué simplement",
+hook:"Le SEO c'est mort ? Voilà ce que disent les chiffres en 2025.",
+slides:[
+{n:"Slide 1 — Hook",t:"Le SEO c'est mort ?\n\nVoilà ce que disent les chiffres en 2025.\n(Spoiler : ceux qui le disent ont arrêté d'essayer)"},
+{n:"Slide 2 — Chiffres chocs",t:"Le trafic organique représente encore 53% du trafic web mondial.\nGoogle traite 8,5 milliards de recherches par jour.\n\nLe SEO n'est pas mort. Il a évolué."},
+{n:"Slide 3 — Les 3 piliers SEO",t:"Le SEO repose sur 3 piliers :\n\n1. Technique → ton site est rapide, bien structuré\n2. Contenu → tes pages répondent aux bonnes questions\n3. Autorité → d'autres sites parlent de toi (backlinks)"},
+{n:"Slide 4 — L'erreur n°1",t:"L'erreur n°1 des débutants en SEO :\n\nCibler des mots-clés trop larges (\"chaussures\", \"marketing\"...).\n\nLa bonne approche : les mots-clés de longue traîne.\n\"chaussures running femme trail 42\" → beaucoup moins de concurrence, beaucoup plus de conversions."},
+{n:"Slide 5 — Quick win",t:"Le quick win SEO le plus facile :\n\n1. Installe Google Search Console (gratuit)\n2. Trouve les pages qui reçoivent déjà du trafic\n3. Améliore ces pages en premier\n\nOptimiser ce qui existe > créer du nouveau contenu."},
+{n:"Slide 6 — Résumé",t:"SEO = patience + cohérence.\n\nLes résultats arrivent entre 3 et 6 mois.\nMais une fois en place, le trafic est gratuit et régulier.\n\nC'est le canal qui travaille pour toi pendant que tu dors."}
+],
+legende:"Les gens qui disent que le SEO est mort sont ceux qui n'ont jamais eu la patience de le faire correctement.\n\nVoilà les vraies bases.",
+cta:false},
+
+{d:9,type:'cta',topic:"Google Analytics 4 démystifié",
+hook:"Google Analytics te fait peur ? Ce carrousel va tout changer en 5 minutes.",
+slides:[
+{n:"Slide 1 — Hook",t:"Google Analytics te fait peur ?\n\nCe carrousel va tout changer en 5 minutes.\n(Sans jargon, sans prise de tête)"},
+{n:"Slide 2 — C'est quoi GA4",t:"Google Analytics 4 (GA4) = l'outil gratuit de Google pour comprendre qui visite ton site.\n\nIl te dit :\n→ Combien de personnes visitent\n→ D'où elles viennent\n→ Ce qu'elles font sur ton site\n→ Ce qui les fait partir"},
+{n:"Slide 3 — Les 5 métriques",t:"Les 5 métriques à regarder chaque semaine :\n\n1. Utilisateurs actifs → combien de personnes uniques\n2. Source du trafic → Google / réseaux / direct / email\n3. Pages vues → quelles pages intéressent\n4. Taux d'engagement → est-ce que les gens restent ?\n5. Conversions → combien passent à l'action"},
+{n:"Slide 4 — Lire ses sources",t:"Dans GA4 → Acquisition → Vue d'ensemble\n\nTu vois :\n- Organic search = SEO\n- Direct = URL tapée à la main\n- Referral = liens depuis d'autres sites\n- Social = réseaux sociaux\n\nSi 80% vient d'un seul canal → problème de diversification."},
+{n:"Slide 5 — Setup en 10 min",t:"Installer GA4 :\n1. Va sur analytics.google.com\n2. Crée une propriété GA4\n3. Copie le code de suivi\n4. Colle-le dans ton site (WordPress = plugin Site Kit)\n5. Attends 24h → les données arrivent"},
+{n:"Slide 6 — Erreur fréquente",t:"L'erreur la plus fréquente :\n\nInstaller GA4 et ne jamais regarder les données.\n\nConsacre 15 minutes chaque lundi à analyser tes chiffres.\nC'est cette habitude qui sépare les amateurs des pros."},
+{n:"Slide 7 — CTA",t:"Tu veux un guide complet pour démarrer en marketing digital ?\n\n\"Les Fondamentaux du Marketing Digital\"\nDisponible au tarif de lancement.\n\nLien en bio — ne passe pas à côté."}
+],
+legende:"GA4 n'est pas compliqué. Il est juste mal expliqué.\n\nVoilà comment commencer à lire tes données sans te noyer.\n\nGuide de lancement → lien en bio.",
+cta:true,ctaLine:"Lien Beacons en bio · Texte slide 7 : \"Lien en bio — tarif de lancement\""},
+
+{d:10,type:'val',topic:"7 erreurs fatales en marketing digital",
+hook:"J'ai analysé 50 campagnes ratées. Voilà l'erreur n°1 qu'elles avaient toutes en commun.",
+slides:[
+{n:"Slide 1 — Hook",t:"J'ai analysé 50 campagnes ratées.\nVoilà l'erreur n°1 qu'elles avaient toutes en commun.\n\n(Et non, ce n'est pas le budget)"},
+{n:"Slide 2 — Erreur 1",t:"Erreur 1 : Pas d'objectif défini\n\nPublier sans but précis = conduire sans destination.\nFixe-toi un objectif SMART avant chaque campagne.\nExemple : \"100 visites sur ma page de vente cette semaine\" et non \"avoir plus de trafic\"."},
+{n:"Slide 3 — Erreur 2",t:"Erreur 2 : Ignorer sa cible\n\nLe marketing universel ne convertit personne.\nUn message qui parle à tout le monde ne parle à personne.\nDéfinis 1 persona ultra-précis : âge, problème, plateforme, langage utilisé."},
+{n:"Slide 4 — Erreur 3",t:"Erreur 3 : Négliger le mobile\n\n63% du trafic web mondial vient du mobile.\nSi ton site n'est pas optimisé mobile, tu perds plus de la moitié de tes visiteurs avant même qu'ils lisent ta première phrase."},
+{n:"Slide 5 — Erreur 4",t:"Erreur 4 : Ne pas suivre ses performances\n\nPublier et ne jamais regarder les stats = travailler à l'aveugle.\nGA4, Search Console, Insights Instagram → ces outils sont gratuits et indispensables.\n15 min d'analyse par semaine peut changer tes résultats."},
+{n:"Slide 6 — Erreur 5",t:"Erreur 5 : Investir sans stratégie budgétaire\n\nDépenser 500€ en pub sans avoir défini son CPA cible, c'est jeter de l'argent par la fenêtre.\nRègle : commence petit (5-10€/jour), teste, optimise, scale."},
+{n:"Slide 7 — Erreur 6",t:"Erreur 6 : Manquer de cohérence\n\nTon logo sur Instagram ne ressemble pas à ton site.\nTon ton est fun sur TikTok et formel sur LinkedIn.\nL'identité de marque doit être la même partout. C'est elle qui crée la confiance."},
+{n:"Slide 8 — Erreur 7",t:"Erreur 7 : Oublier le service client\n\nLe meilleur marketing du monde ne compense pas une mauvaise expérience client.\nRéponds à tes DMs. Gère les avis. Relance après achat.\n\nUn client satisfait = ton meilleur commercial."}
+],
+legende:"Ces 7 erreurs sont évitables dès le départ si tu connais les bases.\n\nSauvegarde ce carrousel avant de lancer ta prochaine campagne.",
+cta:false},
+
+{d:11,type:'cta',topic:"Tunnel de vente simplifié",
+hook:"Créer son premier tunnel de vente sans budget : c'est possible.",
+slides:[
+{n:"Slide 1 — Hook",t:"Créer son premier tunnel de vente sans budget.\nC'est possible.\n\nVoilà comment faire avec des outils 100% gratuits."},
+{n:"Slide 2 — Définition",t:"Un tunnel de vente = le chemin que suit ton prospect avant d'acheter.\n\nÉtape 1 : Il découvre ton contenu (Awareness)\nÉtape 2 : Il s'intéresse à toi (Intérêt)\nÉtape 3 : Il compare et hésite (Décision)\nÉtape 4 : Il achète (Achat)"},
+{n:"Slide 3 — Étape 1",t:"Étape 1 — Awareness (Faire connaître)\n\nOutils gratuits : TikTok, Instagram, YouTube\nObjectif : toucher des inconnus avec du contenu de valeur.\nPas de vente à cette étape. Juste de la valeur."},
+{n:"Slide 4 — Étape 2",t:"Étape 2 — Intérêt (Capter l'attention)\n\nOutils gratuits : lien en bio, landing page Beacons/Linktree, lead magnet\nObjectif : transformer un follower en contact email."},
+{n:"Slide 5 — Étape 3",t:"Étape 3 — Décision (Convaincre)\n\nOutils gratuits : Mailchimp (séquence email), témoignages, FAQ\nObjectif : répondre aux objections et renforcer la confiance avant l'achat."},
+{n:"Slide 6 — Étape 4",t:"Étape 4 — Achat (Convertir)\n\nOutils gratuits / low-cost : Beacons, Gumroad, Payhip\nObjectif : rendre l'achat aussi simple que possible.\nMoins de clics = plus de conversions."},
+{n:"Slide 7 — CTA",t:"Le guide \"Les Fondamentaux du Marketing Digital\" t'explique tout ça en détail.\n\nCanaux · KPIs · Budget · Outils\n\nLien dans la description."}
+],
+legende:"Pas besoin de 10 000€ pour avoir un vrai tunnel de vente.\n\nVoilà le système complet avec des outils gratuits.\n\nPour aller plus loin → lien dans la description.",
+cta:true,ctaLine:"Lien Beacons dans la description (Instagram) + \"lien en bio\" sur TikTok"},
+
+{d:12,type:'val',topic:"Email marketing vs réseaux sociaux",
+hook:"Email marketing vs réseaux sociaux : lequel a le meilleur ROI en 2025 ?",
+slides:[
+{n:"Slide 1 — Hook",t:"Email marketing vs réseaux sociaux.\nLequel a le meilleur ROI en 2025 ?\n\nLa réponse va en surprendre plus d'un."},
+{n:"Slide 2 — Réseaux sociaux",t:"Les réseaux sociaux :\n\nPortée organique moyenne sur Instagram : 5 à 10%\nPortée organique sur Facebook : 1 à 3%\n\nSi tu as 1000 abonnés, 50 à 100 voient vraiment ton contenu.\n\nEt tu ne possèdes pas cette audience."},
+{n:"Slide 3 — Email",t:"L'email marketing :\n\nTaux d'ouverture moyen : 20 à 40%\nROI moyen : 42€ retournés pour 1€ investi\nTu possèdes ta liste — personne ne peut te la prendre.\n\nC'est la différence entre louer et posséder."},
+{n:"Slide 4 — Ce que les réseaux font mieux",t:"Les réseaux sociaux gagnent sur :\n\n→ La découverte (nouveaux prospects)\n→ La viralité et la portée organique potentielle\n→ Le lien humain et la proximité\n→ La preuve sociale visible (likes, commentaires)"},
+{n:"Slide 5 — Ce que l'email fait mieux",t:"L'email gagne sur :\n\n→ Le ROI et la conversion\n→ La relation directe et personnalisée\n→ La propriété de l'audience\n→ L'automatisation des ventes\n→ La survie aux changements d'algorithme"},
+{n:"Slide 6 — La vraie réponse",t:"La vraie réponse : les deux sont complémentaires.\n\nLes réseaux : attirent des inconnus.\nL'email : convertit les intéressés.\n\nStratégie gagnante = réseaux sociaux → capture d'email → séquence email → vente."}
+],
+legende:"Arrête de choisir entre les deux.\nUtilise les deux intelligemment.\n\nVoilà comment ils fonctionnent ensemble.",
+cta:false},
+
+{d:13,type:'cta',topic:"La routine du marketeur digital",
+hook:"Ce que les pros du marketing digital font le matin avant même d'ouvrir Instagram.",
+slides:[
+{n:"Slide 1 — Hook",t:"Ce que les pros du marketing digital font le matin avant même d'ouvrir Instagram.\n\n(Ce n'est pas ce à quoi tu penses)"},
+{n:"Slide 2 — 8h00",t:"8h00 — Analyse des données (15 min max)\n\nGA4 : trafic d'hier, sources, pages populaires\nSearch Console : mots-clés qui progressent\nInsights réseaux sociaux : portée, engagement\n\nPas d'action sans lecture des chiffres."},
+{n:"Slide 3 — 8h15",t:"8h15 — Veille rapide (10 min)\n\nGoogle Alerts sur son secteur\n1 newsletter de référence\nTop 3 tendances TikTok du moment\n\nObjectif : rester informé sans se noyer dans le flux."},
+{n:"Slide 4 — 8h25",t:"8h25 — Définir UNE priorité du jour\n\nPas une liste de 15 tâches.\nUne seule action qui fait avancer la stratégie.\n\nExemple : \"Aujourd'hui, je finalise ma séquence email de bienvenue.\""},
+{n:"Slide 5 — Les outils",t:"Les outils incontournables :\n\nGA4 → données site\nMeta Business Suite → insights réseaux\nMailchimp → stats emails\nNotion → planning éditorial\n\nTout ça tient dans un seul onglet navigateur."},
+{n:"Slide 6 — Le mindset",t:"Le mindset qui change tout :\n\nNe jamais dire \"j'ai l'impression que ça marche\".\nToujours dire \"les données montrent que...\".\n\nLes décisions basées sur des émotions coûtent de l'argent.\nLes décisions basées sur des données font des bénéfices."},
+{n:"Slide 7 — CTA",t:"Si tu veux construire ce mindset et ces réflexes depuis la base :\n\n\"Les Fondamentaux du Marketing Digital\"\nLe guide de référence pour démarrer correctement.\n\nLien en bio — tarif de lancement encore disponible."}
+],
+legende:"La différence entre un amateur et un pro ne se voit pas dans les posts.\nElle se voit dans ce qu'ils font avant de poster.\n\nGuide complet → lien en bio.",
+cta:true,ctaLine:"Dernière slide + bio Beacons · Mention \"tarif de lancement encore disponible\""},
+
+{d:14,type:'val',topic:"Google Ads vs Meta Ads — comment choisir",
+hook:"Google Ads vs Meta Ads : comment choisir sans gaspiller ton budget ?",
+slides:[
+{n:"Slide 1 — Hook",t:"Google Ads vs Meta Ads.\nComment choisir sans gaspiller ton budget ?\n\nVoilà le guide de décision rapide."},
+{n:"Slide 2 — Différence fondamentale",t:"La différence fondamentale :\n\nGoogle Ads = intention\n→ Tu touches des gens qui cherchent activement ce que tu vends.\n\nMeta Ads = interruption\n→ Tu touches des gens qui ne cherchaient pas, mais qui correspondent à ton profil cible."},
+{n:"Slide 3 — Google Ads : pour qui",t:"Choisis Google Ads si :\n\n→ Tu vends un produit/service que les gens recherchent activement\n→ Tu as besoin de leads qualifiés rapidement\n→ Ton marché a un fort volume de recherche\n→ Exemples : plombier, avocat, logiciel B2B, e-commerce produits connus"},
+{n:"Slide 4 — Meta Ads : pour qui",t:"Choisis Meta Ads si :\n\n→ Tu vends un produit impulsif ou émotionnel\n→ Tu veux créer de la notoriété\n→ Tu cibles un profil démographique précis\n→ Ton budget est limité (tu peux commencer à 5€/jour)\n→ Exemples : mode, coaching, ebook, formation, cosmétiques"},
+{n:"Slide 5 — Les coûts",t:"Coûts moyens en 2025 :\n\nGoogle Ads → CPC moyen : 1 à 4€ (selon secteur)\nMeta Ads → CPM moyen : 5 à 15€ pour 1000 impressions\n\nCes chiffres varient selon le secteur et la qualité de la campagne."},
+{n:"Slide 6 — Tableau de décision",t:"Résumé rapide :\n\nProduit que les gens cherchent → Google\nProduit que les gens découvrent → Meta\nNotoriété → Meta\nLeads chauds → Google\nBudget limité → Meta\nLes deux → commence Meta, ajoute Google ensuite."}
+],
+legende:"La question n'est pas \"lequel est le meilleur\".\nLa question est \"lequel correspond à mon objectif\".\n\nSauvegarde ce carrousel pour ta prochaine campagne.",
+cta:false},
+
+{d:15,type:'cta',topic:"Plan d'action 30 jours",
+hook:"Tu veux travailler dans le digital mais tu ne sais pas par où commencer ? Lis ça.",
+slides:[
+{n:"Slide 1 — Hook",t:"Tu veux travailler dans le digital mais tu ne sais pas par où commencer.\n\nVoilà ton plan d'action complet en 30 jours.\nSemaine par semaine. Action par action."},
+{n:"Slide 2 — Semaine 1",t:"Semaine 1 : Poser les fondations\n\nJour 1-2 : Analyse ta présence digitale actuelle\nJour 3-4 : Définis tes objectifs SMART\nJour 5-7 : Identifie ta cible principale et ses plateformes\n\nLivrables : 3 objectifs clairs, 1 persona documenté"},
+{n:"Slide 3 — Semaine 2",t:"Semaine 2 : Choisir ses armes\n\nJour 8-9 : Sélectionne 1-2 canaux prioritaires\nJour 10-11 : Installe GA4 et Google Search Console\nJour 12-14 : Optimise ton profil sur les canaux choisis\n\nLivrables : outils installés, profils optimisés"},
+{n:"Slide 4 — Semaine 3",t:"Semaine 3 : Créer et planifier\n\nJour 15-17 : Crée ton calendrier éditorial (4 semaines)\nJour 18-20 : Produis tes 7 premiers contenus\nJour 21 : Définis ton budget marketing des 3 prochains mois\n\nLivrables : 7 posts prêts, budget alloué"},
+{n:"Slide 5 — Semaine 4",t:"Semaine 4 : Lancer et mesurer\n\nJour 22-24 : Lance tes premières publications\nJour 25-27 : Analyse les premières métriques\nJour 28-30 : Ajuste selon les données\n\nLivrables : premiers chiffres, premières décisions data-driven"},
+{n:"Slide 6 — Les 3 règles",t:"Les 3 règles pour réussir ce plan :\n\n1. Une action par jour, sans exception\n2. Analyser avant d'optimiser\n3. Ne changer qu'une variable à la fois pour comprendre ce qui fonctionne"},
+{n:"Slide 7 — CTA",t:"Ce plan d'action est le résumé du guide.\nPour avoir toutes les explications, formules et outils :\n\n\"Les Fondamentaux du Marketing Digital\"\n\nLien dans la bio — c'est ton point de départ."}
+],
+legende:"30 jours. 1 action par jour. Une stratégie digitale opérationnelle.\n\nLa roadmap complète est dans le guide → lien en bio.",
+cta:true,ctaLine:"Lien Beacons en bio · Slide 7 : \"Lien dans la bio — c'est ton point de départ\""},
+
+{d:16,type:'val',topic:"Les CRM expliqués simplement",
+hook:"CRM, c'est quoi — et pourquoi même les solopreneurs en ont besoin.",
+slides:[
+{n:"Slide 1 — Hook",t:"CRM, c'est quoi — et pourquoi même les solopreneurs en ont besoin.\n\n(Non, ce n'est pas réservé aux grandes entreprises)"},
+{n:"Slide 2 — Définition",t:"CRM = Customer Relationship Management\n\nEn français : logiciel de gestion de la relation client.\n\nConcrètement : un endroit centralisé pour savoir qui sont tes prospects, où ils en sont, et quand les relancer."},
+{n:"Slide 3 — Pourquoi c'est indispensable",t:"Sans CRM, tu gères tes contacts avec :\n\nDes DMs Instagram perdus\nUn tableur Excel approximatif\nTa mémoire\n\nAvec CRM : chaque prospect est suivi, chaque relance est automatique, aucun lead ne tombe dans l'oubli."},
+{n:"Slide 4 — HubSpot gratuit",t:"Démarrer avec HubSpot CRM (gratuit) :\n\n1. Crée ton compte sur hubspot.com/fr (gratuit)\n2. Importe tes contacts existants\n3. Crée un pipeline : Prospect → Contacté → Qualifié → Client\n\nTemps de setup : 30 minutes maximum."},
+{n:"Slide 5 — Ce que tu automatises",t:"Ce qu'un CRM gratuit automatise pour toi :\n\n→ Rappels de relance\n→ Emails de suivi\n→ Attribution des leads\n→ Reporting des ventes\n\nC'est comme avoir un assistant commercial à 0€/mois."},
+{n:"Slide 6 — Action",t:"Cette semaine :\n\nSi tu as plus de 10 contacts prospects sans système de suivi → installe HubSpot gratuit aujourd'hui.\n30 minutes d'investissement pour ne plus jamais perdre un lead."}
+],
+legende:"Le CRM n'est pas un outil de grande entreprise.\nC'est l'outil qui t'évite de perdre de l'argent à cause d'une mauvaise organisation.",
+cta:false},
+
+{d:17,type:'cta',topic:"La boîte à outils du marketeur gratuit",
+hook:"Looker Studio, Mailchimp, GA4… les outils gratuits qui remplacent une agence entière.",
+slides:[
+{n:"Slide 1 — Hook",t:"Looker Studio, Mailchimp, GA4…\n\nLes outils gratuits qui remplacent une agence entière.\n\nVoilà la liste complète."},
+{n:"Slide 2 — Site web",t:"Créer ton site web → WordPress (gratuit)\n+ Hostinger ou OVH pour l'hébergement (environ 3€/mois)\n\nEn 2h tu as un site professionnel optimisé SEO.\nPas besoin d'un développeur pour démarrer."},
+{n:"Slide 3 — SEO",t:"Analyser ton SEO → Google Search Console (gratuit)\n+ Google Trends (gratuit)\n+ Ubersuggest (freemium)\n\nTu peux identifier des mots-clés, analyser la concurrence et suivre ta visibilité Google sans dépenser 1€."},
+{n:"Slide 4 — Email",t:"Gérer tes emails → Mailchimp (gratuit jusqu'à 500 contacts)\n\nTu peux :\nCréer des newsletters professionnelles\nAutomatiser des séquences de bienvenue\nSegmenter ton audience\nAnalyser les ouvertures et clics"},
+{n:"Slide 5 — Visuels",t:"Créer tes visuels → Canva (gratuit)\n\nCarrousels TikTok/Instagram, miniatures YouTube, posts LinkedIn, bannières email.\nCanva dispose de milliers de templates prêts à l'emploi.\n\nPas besoin d'un graphiste pour démarrer."},
+{n:"Slide 6 — Analytics",t:"Analyser tes résultats → Google Analytics 4 (gratuit) + Looker Studio (gratuit)\n\nGA4 : comprendre les comportements sur ton site\nLooker Studio : créer des tableaux de bord visuels connectés à toutes tes sources de données"},
+{n:"Slide 7 — CTA",t:"La liste complète de 20+ outils avec leur utilité précise est dans le guide.\n\n\"Les Fondamentaux du Marketing Digital\"\n\nLien dans la description."}
+],
+legende:"Tu n'as pas besoin d'un budget énorme pour avoir les bons outils.\n\nLa liste complète (20+ outils) est dans le guide → lien dans la description.",
+cta:true,ctaLine:"Lien Beacons dans la description (Instagram) · \"lien en bio\" sur TikTok"},
+
+{d:18,type:'val',topic:"Pourquoi ton contenu est ignoré",
+hook:"Pourquoi ton contenu est ignoré — et ce qu'il faut changer aujourd'hui.",
+slides:[
+{n:"Slide 1 — Hook",t:"Pourquoi ton contenu est ignoré.\n\nCe n'est pas un problème d'algorithme.\nCe n'est pas un problème de fréquence.\n\nVoilà le vrai problème."},
+{n:"Slide 2 — Le vrai problème",t:"Le vrai problème : tu crées du contenu pour toi.\n\nTu partages ce que tu trouves intéressant.\nPas ce que ton audience cherche à résoudre.\n\nLa règle d'or : chaque contenu répond à UNE question précise de ta cible."},
+{n:"Slide 3 — La pyramide",t:"La pyramide du contenu :\n\nBase (70%) → contenu éducatif et valeur gratuite\nMilieu (20%) → preuve sociale et témoignages\nSommet (10%) → contenu de vente directe\n\nSi tu inverses la pyramide, tu annules ton audience."},
+{n:"Slide 4 — Format vs fond",t:"Le format attire. Le fond retient.\n\nUn carrousel visuellement parfait avec un contenu creux = 0 abonné fidèle.\nUn carrousel simple avec une vraie valeur = communauté engagée.\n\nPriorise le fond. Améliore le format ensuite."},
+{n:"Slide 5 — Avant/après",t:"Avant (contenu ignoré) :\n\"5 conseils pour améliorer votre marketing digital\"\n\nAprès (contenu qui engage) :\n\"J'ai perdu 300€ en pub en faisant cette erreur. Voilà ce que j'aurais dû faire.\"\n\nLa différence : la spécificité et le point de vue personnel."},
+{n:"Slide 6 — Action",t:"Avant ton prochain post :\n\n1. Définis le problème précis que tu résous\n2. Écris pour une seule personne (ton persona)\n3. Commence par la douleur, termine par la solution\n4. Demande-toi : \"Est-ce que je sauvegarderais ça moi-même ?\""}
+],
+legende:"Le problème n'est pas l'algorithme.\nLe problème est le message.\n\nVoilà comment corriger ça.",
+cta:false},
+
+{d:19,type:'cta',topic:"Storytelling — parcours autodidacte",
+hook:"J'ai appris le marketing digital en autodidacte. Voilà ce que j'aurais voulu savoir au départ.",
+slides:[
+{n:"Slide 1 — Hook",t:"J'ai appris le marketing digital en autodidacte.\n\nVoilà ce que j'aurais voulu savoir au tout début.\n(Et qui m'aurait économisé des mois de galère)"},
+{n:"Slide 2 — La situation de départ",t:"Au départ :\n\nDes dizaines d'onglets ouverts.\nDes tutos YouTube contradictoires.\nDes acronymes incompréhensibles.\nDes campagnes qui ne rapportaient rien.\n\nJe ne savais pas par où commencer."},
+{n:"Slide 3 — Le déclic",t:"Le déclic :\n\nJ'ai arrêté de consommer du contenu au hasard.\nJ'ai choisi 3 compétences à maîtriser avant tout le reste :\n→ Comprendre les KPIs\n→ Savoir choisir les bons canaux\n→ Apprendre à lire les données\n\nTout le reste est venu naturellement après."},
+{n:"Slide 4 — Ce qui a changé",t:"Ce qui a changé concrètement :\n\nJ'ai arrêté de courir après la dernière tendance.\nJ'ai commencé à construire un système.\nJ'ai mesuré chaque action.\n\nEt les résultats ont suivi."},
+{n:"Slide 5 — Ce que j'aurais aimé avoir",t:"Ce que j'aurais aimé avoir dès le début :\n\nUn guide structuré qui explique les bases sans jargon inutile.\nPas 50 tutos YouTube à assembler comme un puzzle.\nUn seul document de référence, clair, concret, actionnable."},
+{n:"Slide 6 — CTA",t:"C'est exactement ce guide que j'ai créé.\n\n\"Les Fondamentaux du Marketing Digital\"\nTout ce que j'aurais aimé avoir quand j'ai commencé.\n\nLien en bio — pour ne pas repartir de zéro comme moi."}
+],
+legende:"Le marketing digital n'est pas compliqué.\nIl est juste mal enseigné.\n\nCe guide = ce que j'aurais aimé avoir dès le départ → lien en bio.",
+cta:true,ctaLine:"Slide finale + lien Beacons en bio · Ton récit = la meilleure pub pour ton ebook"},
+
+{d:20,type:'val',topic:"RGPD et email marketing",
+hook:"RGPD : la règle que la moitié des créateurs de contenu violent sans le savoir.",
+slides:[
+{n:"Slide 1 — Hook",t:"RGPD : la règle que la moitié des créateurs de contenu violent sans le savoir.\n\nEt qui peut coûter jusqu'à 20 millions d'euros d'amende."},
+{n:"Slide 2 — Définition",t:"RGPD = Règlement Général sur la Protection des Données\n\nEntré en vigueur en mai 2018 dans toute l'UE.\nIl régit la collecte, le stockage et l'utilisation des données personnelles.\n\nSi tu collectes des emails en Europe, le RGPD te concerne."},
+{n:"Slide 3 — Les 3 erreurs",t:"Les 3 erreurs RGPD les plus courantes :\n\nErreur 1 : Pas de case à cocher explicite pour le consentement email\nErreur 2 : Pas de lien de désinscription dans les emails\nErreur 3 : Collecter des données sans mentionner à quoi elles servent"},
+{n:"Slide 4 — Checklist",t:"Checklist pour être conforme :\n\n→ Case à cocher obligatoire (non pré-cochée) sur ton formulaire\n→ Lien de désinscription visible dans chaque email\n→ Politique de confidentialité sur ton site\n→ Ne jamais acheter des listes d'emails\n→ Conserver les preuves de consentement"},
+{n:"Slide 5 — Les outils",t:"Bonne nouvelle : Mailchimp et la plupart des outils email gèrent la conformité automatiquement.\n\nIls intègrent :\n→ Le lien de désinscription automatique\n→ La gestion du consentement\n→ Le stockage des données conforme"},
+{n:"Slide 6 — Résumé",t:"En résumé :\n\nRespecter le RGPD = respecter tes abonnés.\nC'est aussi ce qui construit une liste email saine et engagée.\n\nUne liste de 500 personnes consentantes vaut mieux qu'une liste achetée de 50 000."}
+],
+legende:"Le RGPD n'est pas une contrainte. C'est une protection — pour toi et pour ton audience.\n\nVoilà les règles essentielles à connaître.",
+cta:false},
+
+{d:21,type:'soc',topic:"Sondage monétisation",
+hook:"Tu gagnes combien par mois avec le digital ? Réponds sans honte.",
+slides:[
+{n:"Slide 1 — Question",t:"Tu gagnes combien par mois avec le digital ?\n\nRéponds sans honte.\nOn est tous passés par 0€."},
+{n:"Slide 2 — Les réponses",t:"0€ → tu débutes, c'est exactement là que tout commence\n1 à 500€ → tu as prouvé le concept, maintenant tu scales\n500 à 2000€ → tu as un vrai modèle, optimise-le\n+2000€/mois → tu connais quelqu'un qui veut apprendre de toi ?\n\nCommente ton chiffre ci-dessous."},
+{n:"Slide 3 — Message d'inclusion",t:"Peu importe où tu en es :\n\nTu es au bon endroit.\nLa prochaine semaine on parle d'IA, de conversion et de monétisation avancée.\n\nSuis ce compte pour ne rien manquer."}
+],
+legende:"Tu gagnes combien par mois avec le digital ?\n\nRéponds en commentaire — je lis tout.\nOn est tous passés par 0€, aucune honte.",
+cta:false},
+
+{d:22,type:'val',topic:"Les 3 KPIs à surveiller chaque semaine",
+hook:"Taux de rebond, taux de conversion, taux d'engagement : les 3 chiffres à surveiller chaque semaine.",
+slides:[
+{n:"Slide 1 — Hook",t:"Taux de rebond. Taux de conversion. Taux d'engagement.\n\nLes 3 chiffres à surveiller chaque semaine.\n(Et ce qu'ils te disent vraiment)"},
+{n:"Slide 2 — Taux de rebond",t:"Taux de rebond = % de visiteurs qui quittent après avoir vu 1 seule page.\n\nBenchmark : 40-60% est normal. Plus de 70% = problème.\nCe que ça dit : ton contenu ou ton design ne donnent pas envie de rester.\nSolution : améliore la vitesse et la clarté du message."},
+{n:"Slide 3 — Taux de conversion",t:"Taux de conversion = % de visiteurs qui font l'action souhaitée.\n\nBenchmark e-commerce : 1 à 3% est une bonne base.\nCe que ça dit : est-ce que ton offre convainc ?\nSolution : teste différents CTA, améliore ta page de vente, ajoute des témoignages."},
+{n:"Slide 4 — Taux d'engagement",t:"Taux d'engagement = (Likes + Commentaires + Partages) ÷ Portée × 100\n\nBenchmark Instagram : 1 à 5% = satisfaisant. +5% = excellent.\nCe que ça dit : est-ce que ton contenu résonne ?\nSolution : poste aux meilleures heures, utilise des questions, crée du débat."},
+{n:"Slide 5 — Template de suivi",t:"Template de suivi hebdomadaire (15 min le lundi) :\n\nOuvre GA4 → note taux de rebond + conversions\nOuvre Insights Instagram → note taux d'engagement\nCompare avec la semaine précédente\nIdentifie 1 point à améliorer\n\nUn tableau Notion suffit pour démarrer."},
+{n:"Slide 6 — Règle d'or",t:"La règle d'or :\n\nNe jamais changer plusieurs choses à la fois.\n\nSi tu modifies le CTA et le visuel en même temps, tu ne sauras pas ce qui a amélioré (ou empiré) les résultats.\nChange 1 variable. Observe. Décide."}
+],
+legende:"15 minutes par semaine sur ces 3 chiffres changent tout.\n\nVoilà le template de suivi à utiliser.",
+cta:false},
+
+{d:23,type:'cta',topic:"IA et marketing digital",
+hook:"L'IA ne va pas te remplacer. Mais elle va remplacer ceux qui ne l'utilisent pas.",
+slides:[
+{n:"Slide 1 — Hook",t:"L'IA ne va pas te remplacer.\n\nElle va remplacer ceux qui ne l'utilisent pas.\n\nVoilà comment l'utiliser concrètement en marketing digital."},
+{n:"Slide 2 — Création de contenu",t:"Usage 1 : Créer du contenu 10x plus vite\n\nAvec ChatGPT ou Gemini :\n→ Rédiger un post LinkedIn en 30 secondes\n→ Générer 10 idées de carrousels sur un sujet\n→ Écrire une séquence email complète\n→ Créer un script vidéo TikTok\n\nTemps économisé : 2 à 3h par jour."},
+{n:"Slide 3 — SEO",t:"Usage 2 : Optimiser son SEO\n\n→ Générer une liste de mots-clés longue traîne\n→ Créer un plan d'article optimisé\n→ Rédiger des méta-descriptions\n→ Analyser le contenu d'un concurrent\n\nL'IA n'remplace pas une vraie stratégie SEO mais l'accélère massivement."},
+{n:"Slide 4 — Analyse",t:"Usage 3 : Analyser et décider\n\n→ Coller tes données GA4 et demander un résumé\n→ Analyser les commentaires d'une publication\n→ Identifier les tendances dans tes statistiques\n→ Générer des hypothèses d'optimisation\n\nL'IA transforme les données brutes en insights actionnables."},
+{n:"Slide 5 — Exemple de prompt",t:"Exemple de prompt efficace :\n\n\"Tu es un expert en marketing digital. Rédige un carrousel Instagram de 6 slides sur [sujet], pour une audience de [cible], sur un ton [ton], avec un CTA vers [objectif].\"\n\nSois précis dans ton prompt = résultat précis en retour."},
+{n:"Slide 6 — Les limites",t:"Les limites de l'IA en marketing :\n\n→ Peut générer des informations inexactes\n→ Manque du contexte spécifique à ton marché\n→ Ne connaît pas ta voix et ton identité de marque\n\nRègle : toujours relire, adapter, personnaliser.\nL'IA est un brouillon. Toi tu es le rédacteur final."},
+{n:"Slide 7 — CTA",t:"Le chapitre complet sur l'IA en marketing est dans le guide.\n\n\"Les Fondamentaux du Marketing Digital\"\nAvec des exemples de prompts prêts à l'emploi.\n\nLien dans la description."}
+],
+legende:"L'IA est déjà dans le marketing digital.\nCeux qui l'ignorent prennent du retard.\n\nLe chapitre IA + exemples de prompts → guide en description.",
+cta:true,ctaLine:"Lien Beacons dans description + \"Le chapitre IA + prompts est dans le guide\""},
+
+{d:24,type:'val',topic:"Inbound vs outbound marketing",
+hook:"Inbound vs outbound marketing : la différence que personne n'explique clairement.",
+slides:[
+{n:"Slide 1 — Hook",t:"Inbound vs outbound marketing.\n\nLa différence que personne n'explique clairement.\n(Et laquelle choisir selon ta situation)"},
+{n:"Slide 2 — Outbound",t:"Outbound marketing = TU vas vers le client.\n\nExemples : publicité TV, pub Google/Meta, cold email, phoning, flyers.\n\nLogique : interruption. Tu coupes ce que la personne fait pour lui parler de ton offre."},
+{n:"Slide 3 — Inbound",t:"Inbound marketing = le client vient vers toi.\n\nExemples : SEO, blog, podcast, réseaux sociaux organiques, webinaires, lead magnets.\n\nLogique : attraction. Tu crées du contenu si utile que les gens te trouvent naturellement."},
+{n:"Slide 4 — Avantages outbound",t:"Avantages de l'outbound :\n\n→ Résultats rapides (dès le 1er jour de campagne)\n→ Ciblage précis avec les outils publicitaires\n→ Scalable immédiatement\n\nIdéal pour : lancer un produit, générer des leads rapidement, tester un marché."},
+{n:"Slide 5 — Avantages inbound",t:"Avantages de l'inbound :\n\n→ Trafic gratuit et durable\n→ Audience qualifiée et de confiance\n→ ROI qui s'améliore avec le temps\n→ Tu construis un actif\n\nIdéal pour : construire une marque, générer de la confiance, réduire le coût d'acquisition."},
+{n:"Slide 6 — Combinaison gagnante",t:"La vraie stratégie :\n\nOutbound pour attirer rapidement.\nInbound pour retenir et convertir durablement.\n\nExemple : pub Meta pour amener du trafic → blog SEO + liste email pour fidéliser et revendre.\n\nLes deux ensemble = machine à vendre."}
+],
+legende:"Inbound ou outbound ? La réponse est \"les deux\".\nMais pas n'importe comment.\n\nVoilà comment les combiner intelligemment.",
+cta:false},
+
+{d:25,type:'cta',topic:"Roadmap de 0 à opérationnel",
+hook:"Si tu recommençais à zéro en marketing digital, voilà exactement ce que tu ferais.",
+slides:[
+{n:"Slide 1 — Hook",t:"Si tu recommençais à zéro en marketing digital, voilà exactement ce que tu ferais.\n\nSemaine par semaine. Sans se disperser."},
+{n:"Slide 2 — Semaine 1",t:"Semaine 1 : Comprendre avant d'agir\n\nObjectif : maîtriser les fondamentaux.\nActions :\n→ Lire sur les canaux d'acquisition\n→ Comprendre les KPIs de base\n→ Définir ton audience cible\n\nErreur à éviter : lancer des campagnes sans comprendre les bases."},
+{n:"Slide 3 — Semaine 2",t:"Semaine 2 : Installer son infrastructure\n\nObjectif : avoir les bons outils en place.\nActions :\n→ Créer ou optimiser son site (WordPress)\n→ Installer GA4 et Search Console\n→ Créer son compte Mailchimp\n→ Optimiser ses profils réseaux sociaux"},
+{n:"Slide 4 — Semaine 3",t:"Semaine 3 : Créer son premier contenu\n\nObjectif : publier ses 7 premiers posts.\nActions :\n→ Définir son calendrier éditorial\n→ Créer ses visuels sur Canva\n→ Écrire ses légendes avec hooks percutants\n→ Programmer ses publications\n\nQualité > quantité."},
+{n:"Slide 5 — Semaine 4",t:"Semaine 4 : Analyser et ajuster\n\nObjectif : comprendre ce qui fonctionne.\nActions :\n→ Lire ses premières métriques (GA4, Insights)\n→ Identifier le contenu le plus performant\n→ Doubler sur ce qui marche\n→ Abandonner ce qui ne marche pas"},
+{n:"Slide 6 — Les ressources",t:"Les ressources indispensables (toutes gratuites pour démarrer) :\n\n→ Google Search Console\n→ GA4\n→ Canva\n→ Mailchimp (gratuit jusqu'à 500 contacts)\n→ HubSpot CRM (gratuit)\n→ ChatGPT (gratuit)\n\nTout ça pour 0€."},
+{n:"Slide 7 — CTA",t:"La roadmap complète avec les explications détaillées de chaque étape est dans le guide.\n\n\"Les Fondamentaux du Marketing Digital\"\n\nLien dans la bio — dernier moment pour le tarif de lancement."}
+],
+legende:"La roadmap complète pour passer de 0 à opérationnel en 4 semaines.\n\nVersion détaillée dans le guide → lien en bio.",
+cta:true,ctaLine:"Dernière slide + lien Beacons bio · \"Dernier moment pour le tarif de lancement\""},
+
+{d:26,type:'val',topic:"Pourquoi tu n'as pas de résultats",
+hook:"Tu crées du contenu depuis 3 mois et tu n'as toujours aucun résultat ? Voilà pourquoi.",
+slides:[
+{n:"Slide 1 — Hook",t:"Tu crées du contenu depuis 3 mois et tu n'as toujours aucun résultat.\n\nVoilà les 5 vraies raisons.\n(Ce n'est probablement pas ce que tu crois)"},
+{n:"Slide 2 — Raison 1",t:"Raison 1 : Tu ne parles pas à une cible précise\n\nLe contenu pour \"tout le monde\" ne touche personne.\nTon audience doit penser : \"C'est exactement moi, c'est exactement mon problème.\"\n\nSolution : définis 1 persona avec un problème très précis."},
+{n:"Slide 3 — Raison 2",t:"Raison 2 : Tu n'as pas de CTA clair\n\nSi tu ne demandes pas une action, personne ne la fait.\nChaque post doit inviter à faire quelque chose :\n\"Sauvegarde\", \"Commente\", \"Envoie-moi un DM\", \"Clique sur le lien en bio\"\n\nSans CTA = tu laisses de l'argent sur la table."},
+{n:"Slide 4 — Raison 3",t:"Raison 3 : Tu changes de stratégie trop souvent\n\nLe marketing digital demande de la constance.\n3 mois ce n'est pas assez si tu changes de cap toutes les 2 semaines.\n\nRègle : engage-toi sur une stratégie pendant au moins 90 jours avant de juger."},
+{n:"Slide 5 — Raison 4",t:"Raison 4 : Tu ne regardes pas tes données\n\nSans analyse, tu travailles à l'aveugle.\n15 min par semaine sur GA4 et tes Insights te montrent exactement ce qui marche.\n\nLe contenu le plus performant = le guide pour tes prochains posts."},
+{n:"Slide 6 — Raison 5",t:"Raison 5 : Tu n'as pas de système\n\nPublier quand tu y penses → résultats irréguliers.\nPublier selon un calendrier éditorial → résultats prévisibles.\n\nUn système simple : 1 post par jour, même heure, même format, même ligne éditoriale pendant 90 jours."}
+],
+legende:"Les résultats ne viennent pas du talent.\nIls viennent du système.\n\nVoilà les 5 freins à éliminer.",
+cta:false},
+
+{d:27,type:'cta',topic:"Pour qui est le marketing digital",
+hook:"Freelance, reconversion, auto-entrepreneur : le marketing digital est LA compétence de 2025.",
+slides:[
+{n:"Slide 1 — Hook",t:"Freelance. Reconversion professionnelle. Auto-entrepreneur. Créateur de contenu.\n\nLe marketing digital est LA compétence de 2025.\n\nEt voilà pourquoi chaque profil en a besoin."},
+{n:"Slide 2 — Pour les freelances",t:"Si tu es freelance :\n\nLe marketing digital te permet de trouver des clients sans démarchage froid.\nUne stratégie de contenu bien faite = 2 à 3 demandes entrantes par semaine.\nTu passes de \"chercher des clients\" à \"choisir ses clients\"."},
+{n:"Slide 3 — Pour les reconversions",t:"Si tu es en reconversion :\n\nLe marketing digital est l'une des rares filières où tu peux être opérationnel en 3 à 6 mois.\nPas besoin d'un diplôme de 5 ans.\nLes recruteurs veulent des résultats concrets, pas des diplômes théoriques."},
+{n:"Slide 4 — Pour les entrepreneurs",t:"Si tu es entrepreneur ou créateur de contenu :\n\nComprendre le marketing digital = ne plus dépendre d'une agence pour chaque décision.\nTu comprends tes données, tu pilotes tes campagnes, tu fais des choix éclairés.\nC'est la différence entre subir son business et le piloter."},
+{n:"Slide 5 — Pour les étudiants",t:"Si tu es étudiant :\n\nLe marketing digital est la compétence qui valorise tous les autres domaines.\nQue tu fasses du droit, de la finance, de l'architecture ou de l'art :\nSavoir te vendre en ligne multiplie ta valeur sur le marché du travail."},
+{n:"Slide 6 — Le niveau requis",t:"Le niveau requis pour commencer :\n\nAucun.\n\nLes bases s'apprennent rapidement avec les bonnes ressources.\nLa pratique fait le reste.\n\nLe seul frein c'est de ne pas commencer."},
+{n:"Slide 7 — CTA",t:"Commence ici.\n\n\"Les Fondamentaux du Marketing Digital\"\nLe guide accessible dès le premier jour, quel que soit ton niveau.\n\nLien en bio — offre de lancement, encore disponible aujourd'hui."}
+],
+legende:"Le marketing digital n'est pas réservé aux marketeurs.\nC'est la compétence qui booste chaque métier.\n\nCommence ici → lien en bio.",
+cta:true,ctaLine:"CTA fort slide 7 + lien Beacons bio · \"Offre de lancement encore disponible\""},
+
+{d:28,type:'val',topic:"Landing page vs site web",
+hook:"Landing page vs site web : tu confonds peut-être les deux — et ça te coûte des clients.",
+slides:[
+{n:"Slide 1 — Hook",t:"Landing page vs site web.\n\nTu confonds peut-être les deux.\nEt ça te coûte des clients sans que tu le saches."},
+{n:"Slide 2 — Le site web",t:"Un site web = ta vitrine complète.\n\nIl contient : page d'accueil, à propos, services, blog, contact.\nObjectif : présenter ton univers et ta crédibilité.\n\nProblème : trop de choix = distraction. Un visiteur peut partir dans 10 directions différentes."},
+{n:"Slide 3 — La landing page",t:"Une landing page = une page, un seul objectif.\n\nPas de menu de navigation.\nPas de liens vers d'autres pages.\nUn message. Un CTA. Une action.\n\nExemple : \"Inscris-toi à la newsletter et reçois ton guide gratuit.\""},
+{n:"Slide 4 — Anatomie",t:"Anatomie d'une landing page qui convertit :\n\n1. Headline percutant (le bénéfice principal)\n2. Sous-titre (qui s'adresse à qui, pour quel résultat)\n3. Bullets (3 à 5 bénéfices clés)\n4. Preuve sociale (témoignages, chiffres)\n5. CTA unique et visible\n6. Éléments de réassurance (garantie, FAQ)"},
+{n:"Slide 5 — Taux de conversion",t:"Taux de conversion moyen :\n\nSite web classique : 1 à 3%\nLanding page optimisée : 5 à 15%\n\nPourquoi ? Parce que la landing page élimine toutes les distractions et guide vers UNE seule action."},
+{n:"Slide 6 — Outils gratuits",t:"Créer ta première landing page gratuitement :\n\n→ Beacons (parfait pour créateurs de contenu)\n→ Mailchimp (intégré avec la capture d'email)\n→ Notion + super.so\n→ Carrd (simple et rapide)\n\nTu peux avoir une LP fonctionnelle en 1 heure."}
+],
+legende:"La landing page est l'outil de conversion le plus sous-utilisé par les créateurs.\n\nVoilà comment ça fonctionne et comment en créer une gratuitement.",
+cta:false},
+
+{d:29,type:'cta',topic:"Récap des 30 jours",
+hook:"30 jours de contenu plus tard : voilà tout ce que tu peux maîtriser en marketing digital.",
+slides:[
+{n:"Slide 1 — Hook",t:"30 jours.\n\nVoilà tout ce qu'on a couvert.\nEt tout ce que tu peux maîtriser si tu suis les bases."},
+{n:"Slide 2 — Semaine 1",t:"Semaine 1 — Les fondamentaux :\n\n→ Définition du marketing digital\n→ Les 4 canaux d'acquisition\n→ Stratégie vs tactique\n→ Les KPIs essentiels (ROI, CPA, CTR, CPC)\n→ La règle 70/20/10 du budget"},
+{n:"Slide 3 — Semaine 2",t:"Semaine 2 — Outils et métriques :\n\n→ SEO organique et ses 3 piliers\n→ Google Analytics 4 démystifié\n→ Les 7 erreurs fatales à éviter\n→ Le tunnel de vente en 4 étapes\n→ Email marketing vs réseaux sociaux"},
+{n:"Slide 4 — Semaine 3",t:"Semaine 3 — Stratégie et contenu :\n\n→ Plan d'action 30 jours\n→ Les CRM et HubSpot gratuit\n→ La boîte à outils complète\n→ Pourquoi ton contenu est ignoré\n→ RGPD et email marketing"},
+{n:"Slide 5 — Semaine 4",t:"Semaine 4 — Avancé et monétisation :\n\n→ Les 3 KPIs hebdomadaires\n→ IA et marketing digital\n→ Inbound vs outbound\n→ Roadmap de 0 à opérationnel\n→ Landing page vs site web"},
+{n:"Slide 6 — Les 10 notions clés",t:"Les 10 notions à retenir absolument :\n\n1. Définis ta cible avant tout\n2. Choisis 1-2 canaux max au départ\n3. Mesure toujours avec GA4\n4. ROI = (revenus - coûts) ÷ coûts × 100\n5. Email > réseaux sociaux pour convertir\n6. La règle 70/20/10 pour le budget\n7. 1 landing page = 1 objectif\n8. Constance > perfection\n9. L'IA accélère, toi tu décides\n10. Les données avant les émotions"},
+{n:"Slide 7 — Outils",t:"Les outils indispensables (tous gratuits pour démarrer) :\n\nGA4 · Search Console · Canva · Mailchimp · HubSpot CRM · ChatGPT · Looker Studio · Beacons\n\nTout ça pour 0€."},
+{n:"Slide 8 — CTA final",t:"Tu veux garder tout ça dans un seul guide ?\n\n\"Les Fondamentaux du Marketing Digital\"\nLe guide de référence pour maîtriser les bases.\n\nLien en bio — dernier jour au tarif de lancement. Ne passe pas à côté."}
+],
+legende:"30 jours. 30 posts. Un seul objectif : te donner les bases du marketing digital.\n\nTout est dans le guide → lien en bio — dernières heures au tarif de lancement.",
+cta:true,ctaLine:"CTA très fort · \"Dernières heures au tarif de lancement\" · Lien Beacons en bio"},
+
+{d:30,type:'soc',topic:"Post engagement final",
+hook:"Commente \"GUIDE\" si tu veux recevoir des ressources gratuites en marketing digital.",
+slides:[
+{n:"Slide 1 — Annonce",t:"Commente \"GUIDE\" ci-dessous.\n\nJe t'envoie une ressource gratuite en marketing digital directement en DM.\n\nSans inscription. Sans email. Juste un commentaire."},
+{n:"Slide 2 — Ce que tu reçois",t:"Ce que tu reçois en DM :\n\nUne checklist actionnable pour démarrer ta stratégie digitale en 7 jours.\n\nGratuit. Immédiatement. Sans spam."},
+{n:"Slide 3 — Partage",t:"Si ce compte t'a apporté de la valeur ces 30 derniers jours :\n\nPartage ce post à quelqu'un qui démarre en marketing digital.\n\nC'est le meilleur moyen de l'aider — et ça ne te coûte rien."}
+],
+legende:"Commente \"GUIDE\" → je t'envoie la ressource en DM.\n\nPartage à quelqu'un qui démarre en marketing digital.",
+cta:false}
+];
+
+let idx = 0;
+let filter = 'all';
+let published = JSON.parse(localStorage.getItem('published') || '[]');
+let pubSet = new Set(published);
+
+function getFiltered() {
+  if(filter==='all') return posts;
+  return posts.filter(p => p.type === filter);
+}
+
+function savePublished() {
+  localStorage.setItem('published', JSON.stringify([...pubSet]));
+}
+
+function updateProgress() {
+  const pct = Math.round(pubSet.size / 30 * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = pubSet.size + ' / 30 publiés';
+}
+
+function navigate(dir) {
+  const arr = getFiltered();
+  const cur = arr.findIndex(p => p.d === posts[idx].d);
+  const next = cur + dir;
+  if(next >= 0 && next < arr.length) {
+    idx = posts.indexOf(arr[next]);
+    render();
+  }
+}
+
+function filterBy(f, btn) {
+  filter = f;
+  document.querySelectorAll('.fb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const arr = getFiltered();
+  if(arr.length > 0) idx = posts.indexOf(arr[0]);
+  render();
+}
+
+function copyPost(i) {
+  const p = posts[i];
+  let txt = `JOUR ${p.d} — ${p.topic}\n`;
+  txt += '='.repeat(50) + '\n\n';
+  txt += `HOOK :\n"${p.hook}"\n\n`;
+  txt += 'SLIDES :\n';
+  p.slides.forEach(s => { txt += `\n${s.n}\n${s.t}\n`; });
+  txt += `\nLÉGENDE :\n${p.legende}\n`;
+  if(p.cta) txt += `\nCTA :\n${p.ctaLine}\n`;
+
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.getElementById('copy-main');
+    if(btn) {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Copié !';
+      setTimeout(() => { btn.innerHTML = orig; }, 1500);
+    }
+  });
+}
+
+function togglePublished(d) {
+  if(pubSet.has(d)) pubSet.delete(d); else pubSet.add(d);
+  savePublished();
+  updateProgress();
+  render();
+}
+
+function render() {
+  const arr = getFiltered();
+  const p = posts[idx];
+  const cur = arr.findIndex(x => x.d === p.d);
+
+  document.getElementById('nav-info').textContent = 'Post ' + (cur+1) + ' / ' + arr.length;
+  document.getElementById('prev-btn').disabled = cur === 0;
+  document.getElementById('next-btn').disabled = cur === arr.length - 1;
+
+  const tc = p.type === 'cta' ? 'cta' : p.type === 'soc' ? 'soc' : 'val';
+  const tl = p.type === 'cta' ? 'Avec CTA ebook' : p.type === 'soc' ? 'Post engagement' : 'Valeur pure';
+  const isPub = pubSet.has(p.d);
+
+  let slidesHtml = '';
+  p.slides.forEach(s => {
+    slidesHtml += `<div class="slide"><div class="slide-num">${s.n}</div><div class="slide-text">${escHtml(s.t)}</div></div>`;
+  });
+
+  const ctaHtml = p.cta ? `
+    <div class="section">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.54-.54a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+        CTA — Appel à l'action
+      </div>
+      <div class="cta-box">${escHtml(p.ctaLine)}</div>
+    </div>` : '';
+
+  document.getElementById('post-container').innerHTML = `
+  <div class="card">
+    <div class="card-header">
+      <div class="day-badge badge-${tc}">J${p.d}</div>
+      <div class="card-title">
+        <h2>${escHtml(p.hook)}</h2>
+        <span class="type-tag tag-${tc}">${tl}</span>
+        ${isPub ? '<span class="type-tag" style="background:var(--teal-bg);color:var(--teal-text);margin-left:6px">✓ Publié</span>' : ''}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;align-items:flex-end">
+        <button class="copy-btn" id="copy-main" onclick="copyPost(${idx})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
+          Copier tout
+        </button>
+        <button class="copy-btn" onclick="togglePublished(${p.d})" style="font-size:12px">
+          ${isPub ? '↩ Marquer non publié' : '✓ Marquer publié'}
+        </button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        Hook — Slide 1
+      </div>
+      <div class="hook-box">${escHtml(p.hook)}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Slides (${p.slides.length} slides)
+      </div>
+      <div class="slides-list">${slidesHtml}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"></line><line x1="21" y1="6" x2="3" y2="6"></line><line x1="21" y1="14" x2="3" y2="14"></line><line x1="17" y1="18" x2="3" y2="18"></line></svg>
+        Légende / Description
+      </div>
+      <div class="legend-box">${escHtml(p.legende)}</div>
+    </div>
+
+    ${ctaHtml}
+  </div>`;
+
+  updateProgress();
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+render();
+</script>
+</body>
+</html>
